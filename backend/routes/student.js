@@ -37,7 +37,7 @@ router.put("/change-password", (req, res) => {
 // student.js
 router.get('/my-courses', (req, res) => {
     const email = req.headers.email
-    const sql = 'SELECT c.* FROM courses c JOIN students s ON c.course_id = s.course_id WHERE s.email = ? AND CURDATE()<=c.end_date'
+    const sql = 'SELECT c.* FROM courses c JOIN students s ON c.course_id = s.course_id WHERE s.email = ?'
     pool.query(sql, [email], (error, data) => {
         res.send(result.createResult(error, data))
     })

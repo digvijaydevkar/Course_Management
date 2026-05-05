@@ -11,6 +11,7 @@ export async function getCourseInfo(course_id) {
             token: token   // ✅ EXACT header name backend expects
         }
     })
+    console.log("Token used in getCourseInfo:", response.data);
 
     return response.data
 }
@@ -69,9 +70,9 @@ export async function getCourseWithVideos(Course_id, token) {
     return response.data
 }
 
-export async function registerToCourse(name, email, course_id, mobile_no) {
+export async function registerToCourse(name, email, course_id, mobile_no, password) {
     const url = config.BASE_URL + '/student/register-to-course'
-    const body = { name, email, course_id, mobile_no }
+    const body = { name, email, course_id, mobile_no, password }
     const response = await axios.post(url, body)
     return response.data
 }

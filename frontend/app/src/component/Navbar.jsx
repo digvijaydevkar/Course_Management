@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "../App";
+import { Link } from "react-router-dom";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -15,10 +16,20 @@ function Navbar() {
   return (
     <nav className="bg-gradient-to-r from-sky-400 to-blue-600 px-4 py-3 flex justify-between items-center">
       <h4
-        className="text-white font-bold m-0 cursor-pointer"
+        className="text-white font-black text-xl m-0 cursor-pointer tracking-tight"
         onClick={() => navigate("/home")}
       >
-        Student Portal
+        {!loginStatus ? (
+          /* DEFAULT BRANDING */
+          "SUNBEAM"
+        ) : (
+          /* BRANDING AFTER LOGIN */
+          <div className="flex items-center gap-3">
+            <Link to="/home" className="text-white font-bold text-xl tracking-tight">
+              Student <span className="font-light">Portal</span>
+            </Link>
+          </div>
+        )}
       </h4>
 
       <div className="flex items-center gap-4 text-white">

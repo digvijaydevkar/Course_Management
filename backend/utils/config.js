@@ -1,3 +1,3 @@
-const SECRET = 'aasdfghjklqwertyuiefjksnzcgd'
+const SECRET = process.env.JWT_SECRET || 'aasdfghjklqwertyuiefjksnzcgd'
 
 module.exports = {SECRET}

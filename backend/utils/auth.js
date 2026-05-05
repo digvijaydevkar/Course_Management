@@ -4,7 +4,7 @@ const result = require('./result')
 
 function authUser(req, res, next) {
     const path = req.url
-    if (path == '/auth/login' || path == '/courses/all-active-courses' || path == "/student/register-to-course")
+    if (path == '/auth/login' || path == "/student/register-to-course" || (req.method === 'GET' && path.startsWith('/courses')))
         next()
 
     else {

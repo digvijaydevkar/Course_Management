@@ -11,6 +11,7 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [mobileNo, SetMobileNo] = useState("");
+  const [password, setPassword] = useState("");
 
   useEffect(() => {
     getCourse();
@@ -28,8 +29,9 @@ export default function Register() {
     if (!name.trim()) return toast.warn("Name is required");
     if (!email.trim()) return toast.warn("Email is required");
     if (!mobileNo.trim()) return toast.warn("Mobile number is required");
+    if (!password.trim()) return toast.warn("Password is required");
 
-    const result = await registerToCourse(name, email, id, mobileNo);
+    const result = await registerToCourse(name, email, id, mobileNo, password);
     console.log(result)
     if (result.status === "success") {
       toast.success("Registration successful!");
@@ -114,6 +116,19 @@ export default function Register() {
                   type="text"
                   placeholder="+91 00000 00000"
                   onChange={(e) => SetMobileNo(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all"
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  onChange={(e) => setPassword(e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 focus:outline-none transition-all"
                 />
               </div>

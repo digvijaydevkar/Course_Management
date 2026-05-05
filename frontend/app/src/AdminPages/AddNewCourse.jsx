@@ -160,7 +160,7 @@ function AddCourse() {
                             <div className="pt-6 flex flex-col md:flex-row gap-4">
                                 <button
                                     type="button"
-                                    onClick={() => navigate('/all-courses')}
+                                    onClick={() => navigate('/Allcourses')}
                                     className="flex-1 py-4 rounded-2xl font-bold text-slate-500 hover:bg-slate-100 transition-all border border-slate-200"
                                 >
                                     Cancel

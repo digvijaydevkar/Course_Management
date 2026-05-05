@@ -17,6 +17,7 @@ function CourseDetails() {
       const result = await getCourseInfo(id);
       if (result.status === "success" && result.data.length > 0) {
         setCourse(result.data[0]);
+      
         console.log("COURSE DATA:", result.data[0]);
       }
     } catch (error) {

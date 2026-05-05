@@ -17,12 +17,11 @@ router.post("/student/register-to-course",(req,res)=>{
             return res.send(result.createResult(error));
         }
         else if(data.length==0){
-            const password = "sunbeam";
-            // crypto 
-            // const hashedpassword=crypto.SHA256(password).toString();
+            const password = req.body.password;
+            const hashedpassword = cryptojs.SHA224(password).toString();
             const role="student";
              const uusersql=`INSERT INTO users(email,password,role) VALUES(?,?,?)`;
-             pool.query(uusersql,[email,password,role],(error,data)=>{
+             pool.query(uusersql,[email,hashedpassword,role],(error,data)=>{
 
                 if(error){
                     return res.send(result.createResult(error));
@@ -56,10 +55,10 @@ router.post("/student/register-to-course",(req,res)=>{
 //login
 router.post('/auth/login', (req,res) => {
     const {email, password} = req.body
-    // const hashPass = cryptojs.SHA224(password).toString()
+    const hashPass = cryptojs.SHA224(password).toString()
     const sql = 'SELECT * FROM users WHERE email = ? and password = ?'
 
-    pool.query(sql, [email, password], (error, data) => {
+    pool.query(sql, [email, hashPass], (error, data) => {
         if(error){
             res.send(result.createResult(error))
         }

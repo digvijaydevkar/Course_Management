@@ -80,11 +80,12 @@ function ResetPassword() {
                         onClick={onReset}
                         className="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-blue-600 transition-all active:scale-95 shadow-lg shadow-blue-100"
                     >
-                        Update Password 🔄
+                        Update Password ✅
                     </button>
 
                     <div className="text-center mt-6">
-                        <button onClick={() => navigate('/login')} className="text-sm font-bold text-slate-500 hover:text-blue-500">
+                        <button onClick={() => navigate('/login')}
+                         className="text-blue-600 font-bold ml-1 hover:underline decoration-2 cursor-pointer bg-transparent border-none p-0">
                             Back to Login
                         </button>
                     </div>

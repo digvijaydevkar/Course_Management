@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../component/Navbar";
 import { getAllActiveCourses } from "../Services/userServices";
+import Counter from "../component/Counter";
 
 function Home() {
   const navigate = useNavigate();
@@ -35,12 +36,44 @@ function Home() {
 
       {/* HERO SECTION */}
       <header className="bg-gradient-to-r from-sky-600 to-blue-800 py-16 px-6 text-center text-white" >
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-          Future of Tech
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 tracking-tighter leading-tight text-white drop-shadow-md">
+          Learn. Build. <span className="text-sky-300 drop-shadow-[0_2px_10px_rgba(125,211,252,0.3)]">Get Placed.</span>
         </h1>
         <p className="text-lg text-sky-100 max-w-2xl mx-auto">
           Explore our industry-standard courses designed to take you from beginner to pro.
         </p>
+        {/* COUNTER SECTION */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+            <h2 className="text-4xl font-extrabold text-yellow-300">
+              <Counter end={25} />
+            </h2>
+            <p className="mt-2 text-sky-100 text-sm">
+              Years of Experience
+            </p>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+            <h2 className="text-4xl font-extrabold text-yellow-300">
+              <Counter end={50000} />
+            </h2>
+            <p className="mt-2 text-sky-100 text-sm">
+              Students Trained
+            </p>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+            <h2 className="text-4xl font-extrabold text-yellow-300">
+              <Counter end={120} />
+            </h2>
+            <p className="mt-2 text-sky-100 text-sm">
+              Recruiters & Placements
+            </p>
+          </div>
+
+        </div>
+
       </header>
 
       {/* MAIN CONTENT */}
@@ -52,7 +85,7 @@ function Home() {
             Available Courses <span className="text-blue-600">({courses.length})</span>
           </h2>
           <div className="hidden md:block text-sm text-gray-500">
-            Showing all active enrollments for 2025
+            Showing all active enrollments for 2025-2026
           </div>
         </div >
 

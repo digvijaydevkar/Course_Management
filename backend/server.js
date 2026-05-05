@@ -1,7 +1,7 @@
+require('dotenv').config();
 const express = require("express")
 const app = express()
 const cors = require('cors')
-
 
 const courseRouter = require('./routes/courses')
 const videosRouter = require('./routes/videos')
@@ -11,7 +11,7 @@ const {authUser, checkAuthorization} = require('./utils/auth')
 const studentRouter = require('./routes/student')
 
 app.use(cors({
-  origin: 'http://localhost:5173', // vite frontend
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173', // vite frontend
   credentials: true
 }))
 
@@ -25,7 +25,8 @@ app.use('/videos', videosRouter)
 app.use("/admin", studentDataRouter)
 app.use("/student",studentRouter)
 
-app.listen(4000, 'localhost', (req, res) => {
-    console.log("Server started at 4000")
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => {
+    console.log(`Server started at ${PORT}`)
 })
 //nodemon server.js

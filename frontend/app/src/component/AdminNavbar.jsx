@@ -25,12 +25,7 @@ function AdminNavbar() {
                     {/* RIGHT: Actions */}
                     <div className="flex items-center gap-6">
                         <div className="hidden md:flex items-center gap-4 text-sm font-bold">
-                            <Link
-                                to="/home"
-                                className="bg-white/20 text-white px-4 py-2 rounded-xl backdrop-blur-md hover:bg-white hover:text-blue-600 transition-all duration-300 border border-white/30"
-                            >
-                                View Site
-                            </Link>
+                             
 
                             <Link
                                 to="/AdminHome"

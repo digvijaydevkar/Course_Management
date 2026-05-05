@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '../component/Navbar';
 
 function AboutUs() {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);
 
   return (
@@ -75,12 +77,12 @@ function AboutUs() {
               <p className="text-blue-100 text-sm mb-8">
                 Join our community and start your journey with the most preferred IT training institute.
               </p>
-              <button className="w-full bg-white text-blue-700 font-bold py-3 rounded-xl hover:bg-slate-50 transition-all uppercase tracking-wider text-xs">
+              <button className="w-full bg-white text-blue-700 font-bold py-3 rounded-xl hover:bg-slate-50 transition-all uppercase tracking-wider text-xs"
+               onClick={() => navigate('/Login')}>
                 Register Now
               </button>
             </div>
           </div>
-
         </div>
       </div>
     </div>
